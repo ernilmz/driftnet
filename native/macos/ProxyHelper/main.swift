@@ -26,10 +26,24 @@ func perform(_ action: String, _ expectedURL: String?) throws {
     if action == "apply" {
         guard let endpoint = expectedURL, let url = URLComponents(string: endpoint), url.scheme == "http", url.host == "127.0.0.1", (url.port ?? 0) >= 1024, url.path == "/proxy.pac", url.user == nil, url.password == nil else {throw error("Invalid local PAC endpoint.")}
         guard !FileManager.default.fileExists(atPath: journalURL.path) else {throw error("Previous website routing must be recovered first.")}
+        guard let store = SCDynamicStoreCreate(nil, "Drift" as CFString, nil, nil) else {
+            throw error("Could not read the active network services.")
+        }
+        // Enabled services can include idle adapters and VPNs. Only lease
+        // proxy settings on the services macOS uses for its default routes.
+        let primaryServices = Set(["IPv4", "IPv6"].compactMap { family -> String? in
+            let key = "State:/Network/Global/\(family)" as CFString
+            let state = SCDynamicStoreCopyValue(store, key) as? [String: Any]
+            return state?[kSCDynamicStorePropNetPrimaryService as String] as? String
+        })
         var previous = [Previous]()
         var changes = [(SCNetworkProtocol,[String:Any])]()
         for service in services {
-            guard SCNetworkServiceGetEnabled(service), let proto = SCNetworkServiceCopyProtocol(service, kSCNetworkProtocolTypeProxies), let id = SCNetworkServiceGetServiceID(service) else {continue}
+            guard SCNetworkServiceGetEnabled(service),
+                  let id = SCNetworkServiceGetServiceID(service),
+                  primaryServices.contains(id as String),
+                  let proto = SCNetworkServiceCopyProtocol(service, kSCNetworkProtocolTypeProxies)
+            else { continue }
             var config = SCNetworkProtocolGetConfiguration(proto) as? [String:Any] ?? [:]
             for key in [enabledKey,"HTTPEnable","HTTPSEnable","SOCKSEnable","ProxyAutoDiscoveryEnable"] {
                 if (config[key] as? NSNumber)?.boolValue == true {throw error("Another proxy or automatic proxy discovery is active. Drift kept it unchanged.")}
@@ -37,7 +51,7 @@ func perform(_ action: String, _ expectedURL: String?) throws {
             previous.append(Previous(service: id as String, enabled: try encode(config[enabledKey]), url: try encode(config[urlKey])))
             config[enabledKey] = 1; config[urlKey] = endpoint; changes.append((proto,config))
         }
-        guard !changes.isEmpty else {throw error("No enabled network service is available.")}
+        guard !changes.isEmpty else {throw error("No active network service is available. Connect to the internet and try again.")}
         let data = try JSONEncoder().encode(Backup(url: endpoint, previous: previous))
         try data.write(to: journalURL, options: [.atomic])
         try FileManager.default.setAttributes([.posixPermissions:0o600], ofItemAtPath:journalURL.path)

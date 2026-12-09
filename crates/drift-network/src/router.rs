@@ -19,7 +19,7 @@ use std::{
 #[derive(Serialize)]
 #[serde(rename_all = "snake_case")]
 enum AppFamily {
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "macos"))]
     Discord,
 }
 #[derive(Serialize)]
@@ -47,6 +47,8 @@ struct Reply {
     router: bool,
     #[serde(default)]
     app_families: bool,
+    #[serde(default)]
+    mac_discord_family: bool,
     error: Option<String>,
 }
 #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
@@ -60,6 +62,46 @@ impl Reply {
 pub fn applications(config: &Config) -> io::Result<Vec<App>> {
     let mut apps = Vec::new();
     for rule in config.rules.iter().filter(|r| r.enabled) {
+        #[cfg(target_os = "macos")]
+        if matches!(rule.target, Target::Discord) {
+            let registered = match crate::apps::resolve("macos:com.hnc.Discord") {
+                Ok(path) => Some(path),
+                Err(error) if error.kind() == io::ErrorKind::NotFound => None,
+                Err(error) => return Err(error),
+            };
+            let standard_bundle = PathBuf::from("/Applications/Discord.app");
+            let family_root = std::env::home_dir()
+                .map(|home| home.join("Library/Application Support/discord"))
+                .filter(|root| root.is_dir() || registered.is_some() || standard_bundle.is_dir());
+            for path in [Some(standard_bundle), registered]
+                .into_iter()
+                .flatten()
+                .filter(|path| {
+                    !family_root
+                        .as_ref()
+                        .is_some_and(|root| path.starts_with(root))
+                })
+            {
+                match path.canonicalize() {
+                    Ok(path) if !apps.iter().any(|app: &App| app.path == path) => apps.push(App {
+                        path,
+                        bundle: true,
+                        family: None,
+                    }),
+                    Ok(_) => {}
+                    Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error),
+                }
+            }
+            if let Some(path) = family_root {
+                apps.push(App {
+                    path,
+                    bundle: false,
+                    family: Some(AppFamily::Discord),
+                });
+            }
+            continue;
+        }
         #[cfg(windows)]
         if matches!(rule.target, Target::Discord) {
             let root = PathBuf::from(
@@ -230,7 +272,9 @@ impl Lease {
         let mut line = String::new();
         std::io::Read::take(BufReader::new(channel.try_clone()?), 8192).read_line(&mut line)?;
         let reply: Reply = serde_json::from_str(&line)?;
-        if !reply.accepts(!apps.is_empty()) {
+        let needs_mac_family =
+            cfg!(target_os = "macos") && apps.iter().any(|app| app.family.is_some());
+        if !reply.accepts(!apps.is_empty()) || (needs_mac_family && !reply.mac_discord_family) {
             let _ = channel.write_all(b"stop\n");
             return Err(io::Error::other(reply.error.unwrap_or_else(|| {
                 "Update Driftnet using the new installer to enable application routing.".into()

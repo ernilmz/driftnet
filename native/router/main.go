@@ -13,6 +13,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -49,11 +50,12 @@ type Request struct {
 	Apps           []App  `json:"apps"`
 }
 type Reply struct {
-	OK          bool   `json:"ok"`
-	Protocol    int    `json:"protocol"`
-	Router      bool   `json:"router"`
-	AppFamilies bool   `json:"app_families"`
-	Error       string `json:"error,omitempty"`
+	OK               bool   `json:"ok"`
+	Protocol         int    `json:"protocol"`
+	Router           bool   `json:"router"`
+	AppFamilies      bool   `json:"app_families"`
+	MacDiscordFamily bool   `json:"mac_discord_family,omitempty"`
+	Error            string `json:"error,omitempty"`
 }
 
 // Never let an IPC peer pin a privileged worker or the session mutex by
@@ -65,7 +67,7 @@ func writeJSON(w io.Writer, value any) error {
 	return json.NewEncoder(w).Encode(value)
 }
 func answer(w io.Writer, router bool, err error) error {
-	r := Reply{OK: err == nil, Protocol: 2, Router: router, AppFamilies: os.PathSeparator == '\\'}
+	r := Reply{OK: err == nil, Protocol: 2, Router: router, AppFamilies: os.PathSeparator == '\\', MacDiscordFamily: runtime.GOOS == "darwin"}
 	if err != nil {
 		r.Error = err.Error()
 	}

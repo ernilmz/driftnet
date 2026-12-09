@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4 — 2026-12-10
+
+- On macOS, apply website proxy settings only to the services carrying the default
+  IPv4 or IPv6 route. A stale setting on a secondary VPN service no longer blocks
+  Access, and an existing proxy on the active service is preserved.
+- Include the authenticated user's versioned Discord bundles and helper processes
+  in the Discord preset, including versions installed while Access is on.
+
 ## 1.0.3 — 2026-11-10
 
 - Normalize Windows extended-length canonical paths (`\\?\`) to the same DOS/UNC
