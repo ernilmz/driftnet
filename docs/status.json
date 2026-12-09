@@ -1,5 +1,5 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "product": "Driftnet",
   "repository": "ernilmz/driftnet",
   "application_identifier": "app.drift.desktop",
@@ -39,16 +39,16 @@
       "system_settings": "probe_mode_no_OS_routing_proxy_or_DNS_lease",
       "native_Discord_and_voice_video": "not_tested_in_this_followup"
     },
-    "macos_installed_version": "1.0.1",
-    "macos_installed_acceptance": "bundle_version_verified_2026_11_10_native_acceptance_below_is_historical_1_0_0",
+    "macos_installed_version": "1.0.4",
+    "macos_installed_acceptance": "verified_local_bundle_and_helpers; real_Discord_gateway_HTTP200; selected_native_traffic; primary_WiFi_proxy",
     "macos_discord_reopen": "three_normal_cycles_same_continuous_1_0_0_session_passed",
     "macos_website_policy": "actual_CFNetwork_selected_proxy_unselected_direct_URLSession_gateway_HTTP200_passed",
     "macos_1_0_1_package": "historical_release_package_verified_separately_from_later_installed_1_0_1_bundle",
     "macos_1_0_1_final_privacy_signatures": "passed_29_file_privacy_license_BOM_and_actual_signature_checks",
-    "macos_native_ci": "passed_0a5674a_run42721284794",
-    "linux_native_ci": "passed_0a5674a_run42721284794",
-    "windows_native_routing": "passed_run42721284794_12_base_and7_real_agent_checks",
-    "windows_installer_final_shortcut_cleanup": "passed_run42721284794",
+    "macos_native_ci": "passed_44fef90_run48407207287",
+    "linux_native_ci": "passed_44fef90_run48407207287",
+    "windows_native_routing": "passed_run48407207287_12_base_and7_real_agent_checks",
+    "windows_installer_final_shortcut_cleanup": "passed_run48407207287",
     "windows_physical_10_user_acceptance": "not_recorded",
     "current_version_voice_video": "not_user_tested",
     "updater_integrated_security_tests": "11_passed",
@@ -82,9 +82,9 @@
         "linux-arm64"
       ]
     },
-    "final_release_manifest_and_all_installer_signatures": "passed_actual_version_1_0_3_all3_corruption_and_version_relabel_rejected",
-    "latest_complete_checks_matrix": "all4_jobs_passed_0a5674a_run42721284794",
-    "signed_release_checksums": "passed_production_verifier_version_1_0_3_covers10_assets",
+    "final_release_manifest_and_all_installer_signatures": "passed_actual_version_1_0_4_all3_corruption_and_version_relabel_rejected",
+    "latest_complete_checks_matrix": "all4_jobs_passed_44fef90_run48407207287",
+    "signed_release_checksums": "passed_production_verifier_version_1_0_4_covers10_assets",
     "history_secret_scan": {
       "head": "0f044d4",
       "commits": 23,
@@ -123,6 +123,18 @@
         "linux-amd64": true,
         "linux-arm64": true
       }
+    },
+    "corresponding_source_1_0_4": {
+      "sha256": "3f3fef8ecb53beffa9d29af89d74de1db27d41f3d075be4e58bc5f4cfba6983f",
+      "size": 6553066,
+      "members": 4426,
+      "regular_files": 4225,
+      "offline_builds": {
+        "darwin-arm64": true,
+        "windows-amd64": true,
+        "linux-amd64": true,
+        "linux-arm64": true
+      }
     }
   },
   "production_publisher_signing": {
@@ -133,23 +145,23 @@
   "publication": {
     "public_release_authorized": true,
     "policy": "publish_verified_artifacts_only_no_automatic_local_installation",
-    "latest_tag": "v1.0.3",
-    "url": "https://github.com/ernilmz/driftnet/releases/tag/v1.0.3",
+    "latest_tag": "v1.0.4",
+    "url": "https://github.com/ernilmz/driftnet/releases/tag/v1.0.4",
     "all12_assets_anonymous_download_sha256_verified": true,
     "production_latest_json_and_signature_match": true,
-    "no_local_installation_performed": true
+    "no_local_reinstallation_performed_during_release": true
   },
   "artifact_bytes": {
-    "Driftnet-1.0.3-macOS.pkg": 24445119,
-    "Driftnet-1.0.3-Setup.exe": 14834200,
-    "Driftnet-1.0.3-linux-amd64.deb": 15923432,
-    "Driftnet-1.0.3-Router-Source.tar.gz": 6552934
+    "Driftnet-1.0.4-Setup.exe": 14931888,
+    "Driftnet-1.0.4-linux-amd64.deb": 15936066,
+    "Driftnet-1.0.4-macOS.pkg": 24449108,
+    "Driftnet-1.0.4-Router-Source.tar.gz": 6553066
   },
   "artifact_sha256": {
-    "Driftnet-1.0.3-macOS.pkg": "26c3dca31159160775ce4937285b8080329b03f845d8d99f8ada54589f3b3e86",
-    "Driftnet-1.0.3-Setup.exe": "33b4cdd77dd1206aa6151931cb6e066c23bc402850c25dd53eb6c07949b39840",
-    "Driftnet-1.0.3-linux-amd64.deb": "948fc01fc73547a53f4a4bd61e4c9110d3ae866425545f4e73eafea7fe964ddb",
-    "Driftnet-1.0.3-Router-Source.tar.gz": "10733f50dbc9da43d6b2a87d5a8ebdf4494f60f6ef4d1a6eff40805f43f6c910"
+    "Driftnet-1.0.4-Setup.exe": "8534930e9263b47d2875a7dc821fadf22389fa2cd09ff96a1c538f72c657376c",
+    "Driftnet-1.0.4-linux-amd64.deb": "98e93fd046d0bca40513f8a4c55a8c43650b3ae42cfe2d62df890bf382879d63",
+    "Driftnet-1.0.4-macOS.pkg": "abccd81d5f9019008f3eb900dd980620a786f676987d447fa528a224c30d937c",
+    "Driftnet-1.0.4-Router-Source.tar.gz": "3f3fef8ecb53beffa9d29af89d74de1db27d41f3d075be4e58bc5f4cfba6983f"
   },
-  "release": "1.0.3_public_latest_all12_anonymous_downloads_and_signatures_verified"
+  "release": "1.0.4_public_latest_all12_anonymous_downloads_and_signatures_verified"
 }

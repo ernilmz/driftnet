@@ -120,6 +120,18 @@ forces a sign-in.
 
 ## Verification status
 
+Version **1.0.4** keeps Discord and its helper processes routed on macOS as
+Discord installs new versions. Website routing now applies the proxy to the
+services carrying the default IPv4 or IPv6 route.
+
+All four jobs in [the release checks](https://github.com/ernilmz/driftnet/actions/runs/48407207287) passed. A Mac running the
+locally built 1.0.4 connected to the real Discord gateway. The published
+installers come from the CI run. The production updater verifier accepted the
+published manifest and all three full installers. See [the release acceptance
+record](docs/ACCEPTANCE.md) for platform details.
+
+### Earlier release evidence
+
 Version **1.0.3** fixes Windows canonical-path matching and includes Discord's
 updater and new numeric version directories in the same Access session. It also
 fixes a Windows shutdown deadlock and validates application paths under the
@@ -138,8 +150,6 @@ offline for macOS arm64, Windows x64 and Linux x64/arm64. Actual Discord startup
 the reported Superonline/Vodafone connections, physical Windows 10 acceptance and
 current-version voice/video remain user checks. CI endpoint success does not
 establish provider-wide compatibility or call quality.
-
-### Earlier release evidence
 
 Version **1.0.2** adds encrypted DNS through the local engine and bounded TLS
 compatibility fallback, including an additional Windows method for filtered fiber

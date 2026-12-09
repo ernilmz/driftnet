@@ -1,10 +1,26 @@
 # Acceptance record
 
-Release target: **1.0.3**. Updated: **10 November 2026**.
+Release target **1.0.4**. Updated **10 December 2026**.
 
-This record separates the current follow-up from observed earlier releases.
-The 1.0.2 and 1.0.1 results below are historical evidence for those exact builds;
-they do not count as native acceptance of 1.0.3.
+## macOS Discord updates and proxy service selection
+
+The macOS Discord preset follows supported versioned paths in the verified
+user's home directory, including versions created in the same Access session.
+Proxy configuration targets the network services with the active default IPv4
+or IPv6 routes. The installed local build matched the packaged helpers and
+connected to the real Discord gateway over the selected route. The published
+macOS package was built separately by CI from the same source.
+
+All four jobs in [the release checks](https://github.com/ernilmz/driftnet/actions/runs/48407207287) passed. Windows passed its
+19 native installer and routing checks. Ubuntu passed native package
+installation and TUN routing. The corresponding router source built offline
+for macOS arm64, Windows amd64, and Linux amd64 and arm64. Real Discord calls
+and physical Windows 10 provider-specific acceptance still need a user test.
+
+All twelve published artifacts matched the staged SHA-256 digests in anonymous
+downloads. The public latest-release feed serves the expected manifest and
+signature. The production verifier accepted the manifest, the three full
+installers, and the checksum list. It rejected corruption and version relabeling.
 
 ## Windows Discord updater routing follow-up — 1.0.3
 
