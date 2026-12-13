@@ -1,5 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use base64::Engine;
+#[cfg(target_os = "macos")]
+mod discord_voice;
 mod network;
 mod panel;
 mod update;
@@ -26,12 +28,17 @@ struct Snapshot {
     state: &'static str,
     reason: String,
     icons: BTreeMap<String, String>,
+    voice_recovery_permission: Option<bool>,
 }
 fn snapshot(config: Config, runtime: &network::Runtime) -> Snapshot {
     let (state, reason) = runtime.state();
     Snapshot {
         config,
         icons: BTreeMap::new(),
+        #[cfg(target_os = "macos")]
+        voice_recovery_permission: Some(discord_voice::permission()),
+        #[cfg(not(target_os = "macos"))]
+        voice_recovery_permission: None,
         available: true,
         state,
         reason,
@@ -223,6 +230,55 @@ async fn set_access(enabled: bool, app: tauri::AppHandle) -> Result<Snapshot, St
     .await
     .map_err(|e| e.to_string())?
 }
+#[tauri::command]
+async fn set_discord_voice_recovery(
+    enabled: bool,
+    app: tauri::AppHandle,
+) -> Result<Snapshot, String> {
+    if !cfg!(target_os = "macos") {
+        return Err("Discord voice recovery is available on macOS.".into());
+    }
+    tauri::async_runtime::spawn_blocking(move || {
+        let store = app.state::<Store>();
+        let _operation = store
+            .operations
+            .lock()
+            .map_err(|_| "Configuration is busy")?;
+        let mut config = store
+            .config
+            .lock()
+            .map_err(|_| "Could not open the configuration")?;
+        let mut candidate = config.clone();
+        candidate.discord_voice_recovery = enabled;
+        candidate
+            .save(&store.path)
+            .map_err(|error| error.to_string())?;
+        *config = candidate.clone();
+        Ok(with_icons(candidate, &store.path, &store.runtime))
+    })
+    .await
+    .map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+fn request_voice_recovery_permission(store: State<'_, Store>) -> Result<(), String> {
+    if !store
+        .config
+        .lock()
+        .map_err(|_| "Could not open the configuration")?
+        .discord_voice_recovery
+    {
+        return Err("Enable Discord voice recovery first.".into());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        discord_voice::request_permission();
+        Ok(())
+    }
+    #[cfg(not(target_os = "macos"))]
+    Err("Discord voice recovery is available on macOS.".into())
+}
+
 #[tauri::command]
 async fn install_update(app: tauri::AppHandle) -> Result<(), String> {
     let handle = app.clone();
@@ -509,6 +565,8 @@ fn main() {
             app.manage(update::Updates::default());
             update::start_background(app.handle().clone());
             #[cfg(target_os = "macos")]
+            discord_voice::start(app.handle().clone());
+            #[cfg(target_os = "macos")]
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
             let about = PredefinedMenuItem::about(app, Some("About Driftnet"), Some(AboutMetadata {
                 name: Some("Driftnet".into()),
@@ -676,6 +734,8 @@ fn main() {
             set_panel_view,
             hide_panel,
             panel_ready,
+            set_discord_voice_recovery,
+            request_voice_recovery_permission,
             update::update_status,
             update::check_for_updates,
             install_update

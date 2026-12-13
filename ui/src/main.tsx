@@ -21,13 +21,18 @@ type Target =
   | { kind: "site"; domain: string; subdomains: boolean }
   | { kind: "app"; identity: string; display_name: string };
 type Rule = { id: string; enabled: boolean; target: Target };
-type Config = { schema_version: number; rules: Rule[] };
+type Config = {
+  schema_version: number;
+  rules: Rule[];
+  discord_voice_recovery?: boolean;
+};
 type Snapshot = {
   config: Config;
   available: boolean;
   state: string;
   reason: string;
   icons?: Record<string, string>;
+  voice_recovery_permission?: boolean | null;
 };
 const native = isTauri();
 document.documentElement.classList.toggle("native", native);
@@ -123,6 +128,7 @@ function App() {
   const [error, setError] = useState("");
   const [site, setSite] = useState("");
   const [icons, setIcons] = useState<Record<string, string>>({});
+  const [voicePermission, setVoicePermission] = useState<boolean | null>(null);
   const [tab, setTab] = useState<"site" | "app">("site");
   const visibleRules = config.rules.filter((rule) =>
     tab === "site"
@@ -133,6 +139,7 @@ function App() {
   const apply = (s: Snapshot) => {
     setConfig(s.config);
     setIcons(s.icons || {});
+    setVoicePermission(s.voice_recovery_permission ?? null);
     setActive(s.state === "active");
     if (
       s.state === "error" &&
@@ -429,6 +436,52 @@ function App() {
             </button>
           )}
           <div className="rules-list">
+            {tab === "app" &&
+              voicePermission !== null &&
+              config.rules.some((rule) => rule.target.kind === "discord") && (
+                <section
+                  className="voice-recovery"
+                  aria-label="Discord voice recovery"
+                >
+                  <div className="voice-recovery-row">
+                    <strong>Discord voice recovery</strong>
+                    <Toggle
+                      label="Discord voice recovery"
+                      on={!!config.discord_voice_recovery}
+                      disabled={busy}
+                      onChange={() =>
+                        run(async () => {
+                          apply(
+                            await invoke<Snapshot>(
+                              "set_discord_voice_recovery",
+                              {
+                                enabled: !config.discord_voice_recovery,
+                              },
+                            ),
+                          );
+                        })
+                      }
+                    />
+                  </div>
+                  <p>
+                    Retries the same channel once after a voice connection
+                    fails.
+                  </p>
+                  {config.discord_voice_recovery && !voicePermission && (
+                    <button
+                      className="pick-app"
+                      disabled={busy}
+                      onClick={() =>
+                        run(() =>
+                          invoke<void>("request_voice_recovery_permission"),
+                        )
+                      }
+                    >
+                      Allow Accessibility
+                    </button>
+                  )}
+                </section>
+              )}
             {visibleRules.length ? (
               visibleRules.map((rule) => (
                 <div className="rule" key={rule.id}>

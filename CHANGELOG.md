@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 — 2026-12-14
+
+- Add optional macOS Discord voice recovery. When Discord stays in a failed
+  connection, Driftnet can retry the same server voice channel once without
+  restarting network access. Requires macOS Accessibility permission. The setting
+  is off by default and recognizes the Turkish and English Discord desktop UI.
+
 ## 1.0.4 — 2026-12-10
 
 - On macOS, apply website proxy settings only to the services carrying the default

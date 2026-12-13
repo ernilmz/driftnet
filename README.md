@@ -118,6 +118,19 @@ or private feed leaves manual installation available and fails quietly; no GitHu
 token is embedded in the application. A failed check never changes Access or
 forces a sign-in.
 
+## Discord voice recovery on macOS
+
+In **Settings → Apps**, enable **Discord voice recovery** and grant the macOS
+Accessibility permission via the button in Driftnet. The setting is off by
+default. While Access and the Discord preset are on, Driftnet can retry the same
+server voice channel once if Discord keeps reporting a failed connection for at
+least 35 seconds. It leaves the microphone setting and the routing session alone.
+The feature supports the Turkish and English Discord desktop interfaces.
+
+This handles a stalled Discord voice session. A voice server that remains
+unreachable can still fail after the retry. The macOS permission is managed under
+**System Settings → Privacy & Security → Accessibility**.
+
 ## Verification status
 
 Version **1.0.4** keeps Discord and its helper processes routed on macOS as

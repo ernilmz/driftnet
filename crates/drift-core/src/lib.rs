@@ -93,12 +93,15 @@ pub struct Rule {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Config {
     pub schema_version: u32,
+    #[serde(default)]
+    pub discord_voice_recovery: bool,
     pub rules: Vec<Rule>,
 }
 impl Default for Config {
     fn default() -> Self {
         Self {
             schema_version: 1,
+            discord_voice_recovery: false,
             rules: vec![Rule {
                 id: Uuid::from_u128(1),
                 enabled: true,
@@ -348,6 +351,7 @@ mod tests {
     fn domain_boundaries_do_not_capture_shared_cdn_neighbors() {
         let mut c = Config {
             schema_version: 1,
+            discord_voice_recovery: false,
             rules: vec![],
         };
         c.add_site("example.com").unwrap();

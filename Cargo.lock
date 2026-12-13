@@ -913,7 +913,7 @@ dependencies = [
 
 [[package]]
 name = "drift-agent"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "drift-core",
  "drift-engine",
@@ -926,7 +926,7 @@ dependencies = [
 
 [[package]]
 name = "drift-core"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "psl",
  "serde",
@@ -939,9 +939,10 @@ dependencies = [
 
 [[package]]
 name = "drift-desktop"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "base64 0.22.1",
+ "cc",
  "drift-core",
  "drift-engine",
  "drift-network",
@@ -964,14 +965,14 @@ dependencies = [
 
 [[package]]
 name = "drift-engine"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "drift-network"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "base64 0.22.1",
  "drift-core",
@@ -991,7 +992,7 @@ dependencies = [
 
 [[package]]
 name = "drift-policy-ffi"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "drift-core",
  "serde_json",

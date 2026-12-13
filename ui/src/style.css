@@ -792,3 +792,23 @@ header {
     transition: none;
   }
 }
+
+.voice-recovery {
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid #3f332a;
+}
+.voice-recovery-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.voice-recovery p {
+  margin: 4px 0;
+  color: #b6a89c;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.voice-recovery .pick-app {
+  margin-top: 6px;
+}
