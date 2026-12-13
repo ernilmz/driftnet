@@ -1,6 +1,27 @@
 # Acceptance record
 
-Release target **1.0.4**. Updated **10 December 2026**.
+Release target **1.0.5**. Updated **14 December 2026**.
+
+## Optional Discord voice recovery on macOS
+
+During a real failure the Mac sent Discord voice UDP packets to two endpoints
+without receiving replies. A separate public UDP test succeeded through
+Driftnet's engine. Manually leaving and rejoining restored the voice connection.
+These observations establish a stalled voice session. They do not identify
+which network or server dropped the replies.
+
+Recovery waits for Discord's own reconnect attempts, then retries the same
+server voice channel once. It requires the user's Accessibility permission,
+the Discord preset and Access. Unit tests cover timing, retry bounds and
+channel changes. A synthetic Accessibility fixture verified the signed-client
+requirement, same-channel navigation, healthy abort, foreign links and missing
+permission. The live automatic retry has not been exercised.
+
+All four [release jobs](https://github.com/ernilmz/driftnet/actions/runs/49168301374) passed. The published router binaries use
+Go 1.27.5 and x/net v0.64.0. The corresponding source built offline on macOS
+arm64, Windows amd64, and Linux amd64 and arm64. All twelve public assets matched
+their staged digests. The production updater accepted the signed manifest,
+three installers and checksum list. The installed local app was not changed.
 
 ## macOS Discord updates and proxy service selection
 

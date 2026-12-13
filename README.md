@@ -133,6 +133,15 @@ unreachable can still fail after the retry. The macOS permission is managed unde
 
 ## Verification status
 
+Version **1.0.5** adds optional Discord voice recovery on macOS and updates the
+router to Go 1.27.5 and x/net v0.64.0. The recovery policy passed unit tests and
+the macOS Accessibility bridge passed a synthetic UI fixture. A live
+automatic retry remains to be tested with Accessibility permission enabled.
+All four jobs in [the release checks](https://github.com/ernilmz/driftnet/actions/runs/49168301374) passed, including the router
+security scans and native Windows and Ubuntu installer checks.
+
+### Earlier release evidence
+
 Version **1.0.4** keeps Discord and its helper processes routed on macOS as
 Discord installs new versions. Website routing now applies the proxy to the
 services carrying the default IPv4 or IPv6 route.
@@ -142,8 +151,6 @@ locally built 1.0.4 connected to the real Discord gateway. The published
 installers come from the CI run. The production updater verifier accepted the
 published manifest and all three full installers. See [the release acceptance
 record](docs/ACCEPTANCE.md) for platform details.
-
-### Earlier release evidence
 
 Version **1.0.3** fixes Windows canonical-path matching and includes Discord's
 updater and new numeric version directories in the same Access session. It also

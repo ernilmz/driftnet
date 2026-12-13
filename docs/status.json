@@ -1,5 +1,5 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "product": "Driftnet",
   "repository": "ernilmz/driftnet",
   "application_identifier": "app.drift.desktop",
@@ -17,7 +17,8 @@
     "windows_combined_nsis": true,
     "linux_systemd_deb": true,
     "linux_native_elf_desktop_selection": true,
-    "linux_website_desktop": "GNOME"
+    "linux_website_desktop": "GNOME",
+    "macos_discord_voice_recovery_opt_in": true
   },
   "update_feed": {
     "automatic_check_delay_seconds": 20,
@@ -45,10 +46,10 @@
     "macos_website_policy": "actual_CFNetwork_selected_proxy_unselected_direct_URLSession_gateway_HTTP200_passed",
     "macos_1_0_1_package": "historical_release_package_verified_separately_from_later_installed_1_0_1_bundle",
     "macos_1_0_1_final_privacy_signatures": "passed_29_file_privacy_license_BOM_and_actual_signature_checks",
-    "macos_native_ci": "passed_44fef90_run48407207287",
-    "linux_native_ci": "passed_44fef90_run48407207287",
-    "windows_native_routing": "passed_run48407207287_12_base_and7_real_agent_checks",
-    "windows_installer_final_shortcut_cleanup": "passed_run48407207287",
+    "macos_native_ci": "passed_663ab23_run49168301374",
+    "linux_native_ci": "passed_663ab23_run49168301374",
+    "windows_native_routing": "passed_run49168301374_12_base_and7_real_agent_checks",
+    "windows_installer_final_shortcut_cleanup": "passed_run49168301374",
     "windows_physical_10_user_acceptance": "not_recorded",
     "current_version_voice_video": "not_user_tested",
     "updater_integrated_security_tests": "11_passed",
@@ -66,7 +67,8 @@
       "imported_package_advisories": 0,
       "unimported_package_metadata_advisories": 6,
       "standard_library": "clean",
-      "detail": "native/router/README.md"
+      "detail": "native/router/README.md",
+      "scope": "historical_1.0.1"
     },
     "corresponding_source_1_0_1": {
       "members": 4420,
@@ -82,9 +84,9 @@
         "linux-arm64"
       ]
     },
-    "final_release_manifest_and_all_installer_signatures": "passed_actual_version_1_0_4_all3_corruption_and_version_relabel_rejected",
-    "latest_complete_checks_matrix": "all4_jobs_passed_44fef90_run48407207287",
-    "signed_release_checksums": "passed_production_verifier_version_1_0_4_covers10_assets",
+    "final_release_manifest_and_all_installer_signatures": "passed_actual_version_1_0_5_all3_corruption_and_version_relabel_rejected",
+    "latest_complete_checks_matrix": "all4_jobs_passed_663ab23_run49168301374",
+    "signed_release_checksums": "passed_production_verifier_version_1_0_5_covers10_assets",
     "history_secret_scan": {
       "head": "0f044d4",
       "commits": 23,
@@ -135,6 +137,33 @@
         "linux-amd64": true,
         "linux-arm64": true
       }
+    },
+    "go_dependency_audit_1_0_5": {
+      "toolchain": "Go1.27.5",
+      "x_net_pin": "v0.64.0",
+      "source_scans": "passed_run49168301374_macos_windows_ubuntu",
+      "binary_dependencies": "confirmed_all_three_published_installers",
+      "local_Darwin_reachable_and_imported_package_advisories": 0,
+      "local_Darwin_unimported_module_advisories": 4
+    },
+    "macos_discord_voice_recovery_1_0_5": {
+      "default": "off",
+      "requires": "macOS_Accessibility_permission_and_active_Discord_preset",
+      "local": "retry_policy_unit_tests_and_synthetic_AX_fixture_passed",
+      "real_manual_rejoin": "connected",
+      "real_automatic_rejoin": "not_tested"
+    },
+    "corresponding_source_1_0_5": {
+      "sha256": "3aa588d7e78c017e6fb92805f61f1f389a4c134266755161e110f81bdc8a01c4",
+      "size": 6572741,
+      "members": 4434,
+      "regular_files": 4233,
+      "offline_builds": {
+        "darwin-arm64": true,
+        "windows-amd64": true,
+        "linux-amd64": true,
+        "linux-arm64": true
+      }
     }
   },
   "production_publisher_signing": {
@@ -145,23 +174,23 @@
   "publication": {
     "public_release_authorized": true,
     "policy": "publish_verified_artifacts_only_no_automatic_local_installation",
-    "latest_tag": "v1.0.4",
-    "url": "https://github.com/ernilmz/driftnet/releases/tag/v1.0.4",
+    "latest_tag": "v1.0.5",
+    "url": "https://github.com/ernilmz/driftnet/releases/tag/v1.0.5",
     "all12_assets_anonymous_download_sha256_verified": true,
     "production_latest_json_and_signature_match": true,
     "no_local_reinstallation_performed_during_release": true
   },
   "artifact_bytes": {
-    "Driftnet-1.0.4-Setup.exe": 14931888,
-    "Driftnet-1.0.4-linux-amd64.deb": 15936066,
-    "Driftnet-1.0.4-macOS.pkg": 24449108,
-    "Driftnet-1.0.4-Router-Source.tar.gz": 6553066
+    "Driftnet-1.0.5-Setup.exe": 14943996,
+    "Driftnet-1.0.5-linux-amd64.deb": 15957322,
+    "Driftnet-1.0.5-macOS.pkg": 24496383,
+    "Driftnet-1.0.5-Router-Source.tar.gz": 6572741
   },
   "artifact_sha256": {
-    "Driftnet-1.0.4-Setup.exe": "8534930e9263b47d2875a7dc821fadf22389fa2cd09ff96a1c538f72c657376c",
-    "Driftnet-1.0.4-linux-amd64.deb": "98e93fd046d0bca40513f8a4c55a8c43650b3ae42cfe2d62df890bf382879d63",
-    "Driftnet-1.0.4-macOS.pkg": "abccd81d5f9019008f3eb900dd980620a786f676987d447fa528a224c30d937c",
-    "Driftnet-1.0.4-Router-Source.tar.gz": "3f3fef8ecb53beffa9d29af89d74de1db27d41f3d075be4e58bc5f4cfba6983f"
+    "Driftnet-1.0.5-Setup.exe": "183a73b74a461146b87772eaca942d570aa0a4cfde73db45ec1e9c93050c3c78",
+    "Driftnet-1.0.5-linux-amd64.deb": "5d8b605a0eda503abf7ee4ed70bdc3879ef673be6547353497b8bdac3b135b1f",
+    "Driftnet-1.0.5-macOS.pkg": "bba95929005a479f89ebb78fb62be8d989db9d1c5a5b6b21bf2676b4d5edf495",
+    "Driftnet-1.0.5-Router-Source.tar.gz": "3aa588d7e78c017e6fb92805f61f1f389a4c134266755161e110f81bdc8a01c4"
   },
-  "release": "1.0.4_public_latest_all12_anonymous_downloads_and_signatures_verified"
+  "release": "1.0.5_public_latest_all12_anonymous_downloads_and_signatures_verified"
 }
