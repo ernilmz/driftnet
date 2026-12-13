@@ -48,7 +48,17 @@ IPv6 TUN addresses are enabled only when the physical uplink has a global IPv6
 address. Windows authenticates pipe clients only after its bounded initial read,
 as required by ImpersonateNamedPipeClient.
 
-Dependency security override (2026-11-07)
+Dependency security override (2026-12-14)
+
+Driftnet 1.0.5 raises the generated router module's Go minimum to 1.27.5
+and pins x/net v0.64.0. This addresses the December Go standard library
+updates and the affected x/net HTTP/2 code. The Go release history and
+advisories document both fixes:
+https://go.dev/doc/devel/release#go1.27.5,
+https://pkg.go.dev/vuln/GO-2026-7051 and
+https://pkg.go.dev/vuln/GO-2026-7052.
+
+Historical dependency security override (2026-11-07)
 
 The generated stage upgrades golang.org/x/net from upstream's v0.57.0 to v0.60.0,
 the minimum fixed release for GO-2026-6603, GO-2026-6610, GO-2026-6611,

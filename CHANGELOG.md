@@ -6,6 +6,8 @@
   connection, Driftnet can retry the same server voice channel once without
   restarting network access. Requires macOS Accessibility permission. The setting
   is off by default and recognizes the Turkish and English Discord desktop UI.
+- Build the router with Go 1.27.5 and `golang.org/x/net` v0.64.0 for the December
+  Go and HTTP/2 security fixes.
 
 ## 1.0.4 — 2026-12-10
 
